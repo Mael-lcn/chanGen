@@ -90,12 +90,12 @@ def unpack_cd_road_bldg_probs(m_cd: torch.Tensor) -> Tuple[torch.Tensor, torch.T
 
 # Métrologie urbaine LEVIR-MCI (`GSD = 0.5 m/px` => `1 px = 0.25 m^2`, tuile `256x256 = 128 m x 128 m`) :
 # Découplage entre :
-# 1) Regroupement par propagation transitive `G` (`STREET_MERGE_GAP_PX = 32 px = 16.0 m`, `r_merge = 16 px = 8.0 m`)
-#    pour réunir un lotissement continu sans fusionner deux îlots distants, et
+# 1) Regroupement par propagation transitive `G` (`STREET_MERGE_GAP_PX = 64 px = 32.0 m`, `r_merge = 32 px = 16.0 m`)
+#    pour réunir un lotissement continu (retrait toit-rue non annoté 18-26 m) sans fusionner deux îlots distants, et
 # 2) Halo de netteté `FGVP` direct de `2.5 m` (`FGVP_SHARP_BUFFER_PX = 5 px`) autour de chaque masque actif :
 LEVIR_GSD_M_PER_PX: float = 0.5
-RESIDENTIAL_GRID_MAX_DIST_M: float = 16.0
-STREET_MERGE_GAP_PX: int = int(round(RESIDENTIAL_GRID_MAX_DIST_M / LEVIR_GSD_M_PER_PX))  # 32 px (r_merge = 16 px = 8.0 m)
+RESIDENTIAL_GRID_MAX_DIST_M: float = 32.0
+STREET_MERGE_GAP_PX: int = int(round(RESIDENTIAL_GRID_MAX_DIST_M / LEVIR_GSD_M_PER_PX))  # 64 px (r_merge = 32 px = 16.0 m)
 
 # Prolongement mental hors-support (`W // 8, H // 8 = 32 px`) UNIQUEMENT pour le test de fusion des groupes (`0` seuil d'anisotropie) :
 OUT_OF_FRAME_BORDER_PX: int = 1
@@ -701,8 +701,8 @@ def extract_3cls_map_conditioning_batch(m_cd: torch.Tensor, max_clusters: int = 
             return list(raw_items)
 
         valid_cids = [cid_m for _, _, c_l in raw_items for cid_m in c_l]
-        r_merge_px = 0.5 * float(STREET_MERGE_GAP_PX) * float(base_side) / 256.0        # 16.0 px = 8.0 m
-        pad_ext = max(8, int(round(r_merge_px)))                                        # 16 px = 8.0 m (aligné sur r_merge)
+        r_merge_px = 0.5 * float(STREET_MERGE_GAP_PX) * float(base_side) / 256.0        # 32.0 px = 16.0 m
+        pad_ext = max(8, int(base_side // 8))                                           # W/8, H/8 = 32 px
         b_ring = max(1, int(OUT_OF_FRAME_BORDER_PX))
         Hp, Wp = H + 2 * pad_ext, W + 2 * pad_ext
         ext_canvas = np.zeros((Hp, Wp), dtype=np.int32)

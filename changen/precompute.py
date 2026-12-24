@@ -181,11 +181,10 @@ def _build_localized_group_proto_plan(
 def build_full_synthesis_prompt(proto: str) -> str:
     return (
         "Unify the localized change descriptions below into concise, natural lowercase English using plain "
-        "unhyphenated words and smooth transitions. Synthesize only the changed features listed below as the main "
-        "subject, preserve every changed area's spatial location (grouping similar changes across areas into a shared "
-        "clause while stating all of their locations), and use the full views to refine generic terms into specific "
-        "functional categories, reflect continuity such as an extension, or reference a unique unchanged landmark "
-        "such as an existing intersection, cul de sac, or highway when it pinpoints the location.\n\n"
+        "unhyphenated words and smooth transitions. Keep the changed features as the main subject, preserve every "
+        "changed area's spatial location (grouping similar changes across areas into a shared clause while stating "
+        "all of their locations), and use the full views to refine generic terms into specific functional categories "
+        "from the surrounding neighborhood and reflect any continuity such as an extension.\n\n"
         f"{proto}"
     )
 
@@ -1212,7 +1211,7 @@ def make_v10_distill_arch_tag(
     suffix: str = "",
 ) -> str:
     t_slug = os.path.basename(str(teacher_model_name).rstrip("/")).lower().replace("-", "_")
-    base = f"v10_optc_d4s16m_{t_slug}_{num_txt_candidates}txt_{num_vis_candidates}vis"
+    base = f"v10_optc_d4s32m_{t_slug}_{num_txt_candidates}txt_{num_vis_candidates}vis"
     return f"{base}_{suffix}" if suffix else base
 
 
