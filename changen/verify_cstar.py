@@ -23,7 +23,7 @@ def build_verify_argparser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(
         description=(
             "V10 Standalone C* Validator: Audits Teacher pseudo-captions C*(M_GT) on LEVIR-MCI "
-            "(Qwen3-VL-8B-Instruct, 100% binary GT mask with >=3m^2 & 5m/>10% border cut, 3B Bi-Temp Rect-FGVP buf=2.5m sig=5.0, "
+            "(Qwen3-VL-8B-Instruct, 100% binary GT mask with >=3m^2 & 5m/>10% border cut, 3B Bi-Temp Rect-FGVP buf=2.5m sig=3.2, "
             "D4 3x3 spatial prose injection, Full/FGVP/Txt T=0 merge trio — ZERO predicted CD model loaded or trained)."
         )
     )

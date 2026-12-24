@@ -10,7 +10,7 @@ Official standalone repository for **ChanGen**: decoupled binary change detectio
    - Siamese `SegFormer-MiT-B2` (`ImageNet-1K` initialization, $0\%$ semantic class labels, $0\%$ text) trained with calibrated `CE + Hybrid-Dice` ($0.75\text{ Batch} + 0.25\text{ ActiveSample}$) and morphological post-processing (structural hysteresis $\tau_{\text{high}}=0.50, \tau_{\text{low}}=0.25$, connected-component opening $\ge 3\text{ m}^2$, $5\text{ m}$ / $10\%$ border filter).
 2. **Stage 1 — Privileged Binary-GT Offline Teacher (`changen.precompute`, `changen.verify_cstar`)**
    - Frozen `Qwen/Qwen3-VL-8B-Instruct` conditioned strictly on binary masks $M_{\text{GT}} \in \{0, 1\}^{H \times W}$:
-     - Transitive $32\text{ m}$ spatial grouping into homothetic rectangular `FGVP` bi-temporal sub-images ($2.5\text{ m}$ sharp buffer, Gaussian bokeh $\sigma=5.0$).
+     - Transitive $32\text{ m}$ spatial grouping into homothetic rectangular `FGVP` bi-temporal sub-images ($2.5\text{ m}$ sharp buffer, Gaussian bokeh $\sigma=3.2$).
      - Analytical $D_4$-symmetric $3 \times 3$ spatial locus templates injected in Python.
      - Deterministic $T=0$ visual merge ($K=2$: `VIS_FULL_G0` + `VIS_FGVP_G0`) selected without human text by counterfactual causal PMI and Bi-Scale `RemoteCLIP` margin.
 3. **Stage 2 — 1-Pass Tri-Head Denoising Student (`changen.train`, `changen.eval`)**

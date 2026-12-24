@@ -600,7 +600,7 @@ def create_v10_distill_verification_strip(
         tile.paste(Image.fromarray(z2), (sw_l + 6, y_b))
         dr_t.rectangle([(2, y_b), (2 + sw_l - 1, y_b + sw_l - 1)], outline=(110, 190, 225), width=1)
         dr_t.rectangle([(sw_l + 6, y_b), (sw_l + 6 + sw_l - 1, y_b + sw_l - 1)], outline=(255, 210, 95), width=1)
-        return _stamp_hud_badge(np.array(tile), "Bi-Scale CLIP Global FGVP (buf=2.5m/5px, sig=5.0)", (185, 235, 255))
+        return _stamp_hud_badge(np.array(tile), "Bi-Scale CLIP Global FGVP (buf=2.5m/5px, sig=3.2)", (185, 235, 255))
 
     teacher_gt = bool(distill_record.get("teacher_uses_gt_mask", False))
     has_pred_cd = bool(distill_record.get("has_pred_cd", False))
@@ -675,7 +675,7 @@ def create_v10_distill_verification_strip(
     dash_lines: List[Tuple[str, Tuple[int, int, int]]] = []
     dash_lines.append((
         f"ID: {sample_id}  |  Stratum: {distill_record.get('density_bucket', 'mid').upper()} (Mask={raw_pct:.1f}%)  |  "
-        f"Groups: G={len(g_descs)} (32m + W/8 Mental Border Ray, min 128px x2, sig=5.0)  |  C*={len(c_star.split())}w",
+        f"Groups: G={len(g_descs)} (32m + W/8 Mental Border Ray, min 128px x2, sig=3.2)  |  C*={len(c_star.split())}w",
         (120, 225, 255),
     ))
 

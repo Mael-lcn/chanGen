@@ -1211,7 +1211,7 @@ def make_v10_distill_arch_tag(
     suffix: str = "",
 ) -> str:
     t_slug = os.path.basename(str(teacher_model_name).rstrip("/")).lower().replace("-", "_")
-    base = f"v10_optc_d4s32m_{t_slug}_{num_txt_candidates}txt_{num_vis_candidates}vis"
+    base = f"v10_optc_d4s32m_sig32_{t_slug}_{num_txt_candidates}txt_{num_vis_candidates}vis"
     return f"{base}_{suffix}" if suffix else base
 
 

@@ -114,7 +114,7 @@ FGVP_SHARP_BUFFER_PX: int = int(round(FGVP_SHARP_BUFFER_M / LEVIR_GSD_M_PER_PX))
 FGVP_FEATHER_RAD_PX: int = 2
 FGVP_HBB_MARGIN_PX: int = FGVP_SHARP_BUFFER_PX + 2 * FGVP_FEATHER_RAD_PX                 # 9 px (4.5 m par côté)
 FGVP_MIN_CROP_SIDE_PX: int = 128                                                         # 64.0 m min (1/4 surface 256x256 -> 256x256 après x2)
-FGVP_BLUR_SIGMA: float = 5.0
+FGVP_BLUR_SIGMA: float = 3.2                                                             # FWHM = 7.5 px = 3.75 m (préserve silhouettes rues/toits voisins)
 _GAUSS_KERNEL_CACHE: Dict[Tuple[float, torch.device], Tuple[int, torch.Tensor, torch.Tensor]] = {}
 
 
@@ -341,12 +341,12 @@ def apply_fgvp_soft_bokeh_bchw(
     imgs_bchw: torch.Tensor,                # [K, 3, H, W] float32 in [0, 1]
     focus_masks_b1hw: torch.Tensor,         # [K, 1, H, W] float32 in [0, 1] (masque binaire de l'ensemble G)
     sharp_buffer_px: int = FGVP_SHARP_BUFFER_PX,  # 5 px = 2.5 m de marge externe 100 % nette
-    blur_sigma: float = FGVP_BLUR_SIGMA,    # Bokeh Gaussien homogène (sigma = 7.0)
+    blur_sigma: float = FGVP_BLUR_SIGMA,    # Bokeh Gaussien homogène (sigma = 3.2, FWHM = 3.75 m)
 ) -> torch.Tensor:
     """
     `FGVP` direct autour du masque actif :
     - Zone `100 %` nette sur `sharp_buffer_px = 5 px` (`2.5 m`), rampe `C^1` (`f_rad = 2 px`), puis bokeh Gaussien
-      séparable `sigma = 7.0` au-delà.
+      séparable `sigma = 3.2` au-delà.
     """
     _, _, H, W = imgs_bchw.shape
     x = imgs_bchw.float().clamp(0.0, 1.0)                                               # [K, 3, H, W]
@@ -2093,7 +2093,7 @@ class Qwen3VLTriHeadModel(nn.Module):
         """
         Passe bi-temporelle locale par groupe `(G_{g,t0}, G_{g,t1}) -> Delta_S_g` :
         1. Extrait en un seul appel vectorisé `[2*G_tot, 3, H, W]` les couples de sous-images rectangulaires
-           homothétiques `FGVP` (`sharp=5px/2.5m`, `sigma=5.0`, `min=128px -> 256..512px`, `0%` distorsion).
+           homothétiques `FGVP` (`sharp=5px/2.5m`, `sigma=3.2`, `min=128px -> 256..512px`, `0%` distorsion).
         2. Décode directement la différence physique nette `Delta_S_g` (`T = 0`, `gamma = 0`, `chunk_size = 4` paires).
         """
         joint_pils, joint_counts = self._extract_rect_fgvp_pils(
