@@ -1,0 +1,83 @@
+{
+  "change_verbs": [
+    "built", "constructed", "erected", "added", "appeared", "emerged", "developed",
+    "replaced", "replacing", "replaces", "converted", "transformed", "changed",
+    "cleared", "demolished", "removed", "destroyed", "disappeared", "razed",
+    "widened", "expanded", "extended", "rebuilt", "paved", "planted", "cut", "felled",
+    "turned", "became", "become", "filled", "dug", "excavated", "formed"
+  ],
+  "static_patterns": [
+    "is visible", "are visible", "is located", "are located",
+    "is surrounded", "are surrounded"
+  ],
+  "no_change_patterns": [
+    "no change", "nothing has changed", "no difference",
+    "remains unchanged", "remain unchanged", "same as before", "seem identical"
+  ],
+  "color_terms": [
+    "white", "red", "grey", "gray", "dark", "light", "blue", "brown",
+    "green", "yellow", "black", "orange", "beige", "tan"
+  ],
+  "shape_terms": [
+    "rectangular", "square", "curved", "circular", "round", "narrow", "wide",
+    "elongated", "long", "short", "large", "small", "winding", "arc",
+    "straight", "parallel", "neat", "neatly", "arranged"
+  ],
+  "quantity_terms": [
+    "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+    "single", "double", "pair", "couple", "few", "several", "many", "multiple",
+    "numerous", "some", "row", "rows", "cluster", "clusters", "group", "groups",
+    "line", "lined", "dense", "sparse", "scattered", "dozen", "dozens", "lot", "lots"
+  ],
+  "spatial_terms": [
+    "top", "bottom", "left", "right", "center", "centre", "middle", "corner",
+    "upper", "lower", "north", "south", "east", "west", "side", "edge",
+    "along", "alongside", "across", "between", "adjacent", "beside", "next",
+    "above", "below", "around", "near", "through"
+  ],
+  "vague_classes": [
+    "complex", "structure", "structures", "facility", "facilities",
+    "object", "objects", "area", "region"
+  ],
+  "taxonomy": {
+    "Buildings": {
+      "building": ["building", "buildings", "edifice"],
+      "house": ["house", "houses", "home", "homes", "residence", "residences", "residential", "dwelling"],
+      "villa": ["villa", "villas", "bungalow", "bungalows", "mansion", "cottage"],
+      "warehouse": ["warehouse", "warehouses", "depot", "hangar"],
+      "factory": ["factory", "factories", "plant", "industrial"],
+      "barn_shed": ["barn", "barns", "shed", "sheds", "garage", "garages"],
+      "construction_site": ["construction", "excavation", "foundation", "scaffolding"]
+    },
+    "Roads & Transport": {
+      "road": ["road", "roads", "street", "streets", "avenue", "highway", "driveway", "path", "pathway"],
+      "lane_intersection": ["lane", "lanes", "intersection", "roundabout", "crossroad", "junction"],
+      "parking": ["parking", "lot", "lots"],
+      "bridge": ["bridge", "bridges", "overpass"],
+      "aircraft_runway": ["plane", "planes", "aircraft", "airplane", "runway", "airport"]
+    },
+    "Vegetation": {
+      "tree_forest": ["tree", "trees", "woods", "forest", "woodland", "forests", "shrub", "shrubs", "bush", "bushes"],
+      "grass_vegetation": ["grass", "lawn", "lawns", "vegetation", "plant", "plants", "greenery", "meadow"],
+      "farmland_field": ["field", "fields", "farmland", "crop", "crops", "orchard", "agricultural"]
+    },
+    "Land & Soil": {
+      "bare_land": ["bare", "bareland", "soil", "dirt", "sand", "wasteland", "clearing", "cleared", "ground", "land"]
+    },
+    "Water": {
+      "water": ["water", "pond", "ponds", "lake", "river", "stream", "canal", "reservoir"],
+      "pool": ["pool", "pools", "swimming"],
+      "boat_ship": ["boat", "boats", "ship", "ships", "dock", "pier", "harbor"]
+    },
+    "Vehicles & Human": {
+      "vehicle": ["car", "cars", "vehicle", "vehicles", "truck", "trucks", "bus", "buses"],
+      "person": ["person", "people", "human", "humans", "man", "men", "woman", "women", "pedestrian", "pedestrians"]
+    },
+    "Infrastructure": {
+      "courtyard_garden": ["courtyard", "garden", "gardens", "yard", "patio"],
+      "playground_sport": ["playground", "court", "courts", "stadium", "track", "tennis", "basketball", "football", "soccer", "pitch"],
+      "greenhouse_solar": ["greenhouse", "greenhouses", "solar", "panel", "panels"],
+      "wall_fence": ["wall", "walls", "fence", "fences", "hedge", "hedges"]
+    }
+  }
+}
