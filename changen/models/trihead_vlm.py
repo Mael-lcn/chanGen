@@ -986,13 +986,13 @@ class Qwen3VLTriHeadModel(nn.Module):
     )
 
     TEACHER_GROUP_DIFF_USER_PROMPT: str = (
-        "Concisely describe all permanent changes inside the sharp region from the first view to the second in "
-        "natural lowercase English using plain unhyphenated words, omitting frame positions and compass directions. "
-        "If only vegetation or unpaved ground changed, state that transition in a few simple words. Otherwise, make "
-        "all newly built, added, extended, or cleared features inside the sharp region the main subject, naming every "
-        "distinct functional category that newly appeared from the first view to the second (grouping similar items "
-        "of the same category): give each specific functional category rather than a generic term, color, layout, and "
-        "any distinctive shape or scale, noting any replaced greenery or ground in one or two words."
+        "Concisely describe all permanent changes inside the sharp region from the first view to the second in a "
+        "complete, natural lowercase English sentence using plain unhyphenated words, omitting frame positions and "
+        "compass directions. If only vegetation or unpaved ground changed, state that transition in a few simple "
+        "words. Otherwise, make all newly built, added, extended, or cleared permanent features (not only the most "
+        "prominent ones) the main subjects: give each whole feature's specific functional category rather than a "
+        "generic term (grouping similar ones), top color, layout, and any distinctive shape or scale, noting any "
+        "replaced greenery or ground in one or two words."
     )
 
     TEACHER_SYSTEM_PROMPT_EN: str = (
@@ -1003,10 +1003,10 @@ class Qwen3VLTriHeadModel(nn.Module):
 
     TEACHER_PMI_USER_PROMPT: str = (
         "Concisely describe all permanent physical changes between the two views in natural lowercase English using "
-        "plain unhyphenated words. Make all newly built, added, extended, or cleared features the main subject, "
-        "naming every distinct functional category that newly appeared rather than a generic term, color, layout or "
-        "distinctive scale, continuity with surroundings, and spatial location within the frame, noting any "
-        "replaced greenery or ground in one or two words."
+        "plain unhyphenated words. Make all newly built, added, extended, or cleared permanent features (not only "
+        "the most prominent ones) the main subjects, giving each whole feature's specific functional category "
+        "rather than a generic term, top color, layout or distinctive scale, continuity with surroundings, and "
+        "spatial location within the frame, noting any replaced greenery or ground in one or two words."
     )
 
     SYSTEM_PROMPT_EN: str = (
