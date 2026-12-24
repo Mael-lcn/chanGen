@@ -195,7 +195,7 @@ def build_fgvp_synthesis_prompt(proto: str) -> str:
         "Unify the localized change descriptions below into concise, natural lowercase English using plain "
         "unhyphenated words and smooth transitions. Keep all relevant permanent changes as the main subjects, "
         "preserve every changed area's spatial location (grouping similar changes across areas into a shared clause "
-        "while stating all of their locations), and use all sharp areas to keep every changed zone and its visual "
+        "while stating all of their locations), and use the sharp areas to keep the changed zones and their visual "
         "attributes accurate.\n\n"
         f"{proto}"
     )
@@ -474,7 +474,7 @@ class _SplitRGBPairDataset(Dataset):
 
 
 GT_TEACHER_BORDER_TAG: str = "min3m2_b5m10pct"
-GT_TEACHER_CLIP_TAG: str = "fgvp_gtbin_v10"
+GT_TEACHER_CLIP_TAG: str = "fgvp_gtbin_sig42_v10"
 PRED_BINARY_CD_ARCH_TAG: str = "lccc_cd_binary_0cls_0text"
 
 
@@ -1213,7 +1213,7 @@ def make_v10_distill_arch_tag(
     suffix: str = "",
 ) -> str:
     t_slug = os.path.basename(str(teacher_model_name).rstrip("/")).lower().replace("-", "_")
-    base = f"v10_optc_d4s32m_sig32_areas_{t_slug}_{num_txt_candidates}txt_{num_vis_candidates}vis"
+    base = f"v10_optc_d4s32m_sig42_{t_slug}_{num_txt_candidates}txt_{num_vis_candidates}vis"
     return f"{base}_{suffix}" if suffix else base
 
 
