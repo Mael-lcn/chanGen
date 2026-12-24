@@ -981,18 +981,18 @@ class Qwen3VLTriHeadModel(nn.Module):
         "You are an Earth observation expert analyzing before and after overhead satellite views. Looking straight "
         "down from above, you observe only horizontal top surfaces, colors, sizes, and ground layouts; ignore cast "
         "shadows, lighting or seasonal shifts, vehicles, vertical walls, and minor architectural details. Focus on "
-        "permanent changes inside the sharp region, using the blurred surroundings to infer their land use and "
-        "specific functional category."
+        "all relevant permanent changes across every sharp area, using the blurred surroundings only to infer their "
+        "land use and specific functional category."
     )
 
     TEACHER_GROUP_DIFF_USER_PROMPT: str = (
-        "Concisely describe all permanent changes inside the sharp region from the first view to the second in a "
-        "complete, natural lowercase English sentence using plain unhyphenated words, omitting frame positions and "
-        "compass directions. If only vegetation or unpaved ground changed, state that transition in a few simple "
-        "words. Otherwise, make all newly built, added, extended, or cleared permanent features (not only the most "
-        "prominent ones) the main subjects: give each whole feature's specific functional category rather than a "
-        "generic term (grouping similar ones), top color, layout, and any distinctive shape or scale, noting any "
-        "replaced greenery or ground in one or two words."
+        "Concisely describe all relevant permanent changes across every sharp area from the first view to the second "
+        "in natural lowercase English using plain unhyphenated words, omitting frame positions and compass "
+        "directions. If only vegetation or unpaved ground changed, state that transition in a few simple words. "
+        "Otherwise, make all newly built, added, extended, or cleared permanent features across the sharp areas the "
+        "main subjects: give each whole feature's specific functional category or land use rather than a generic "
+        "term (grouping similar ones), top color, layout, and any distinctive shape or scale, noting any replaced "
+        "greenery or ground in one or two words."
     )
 
     TEACHER_SYSTEM_PROMPT_EN: str = (
@@ -1002,11 +1002,11 @@ class Qwen3VLTriHeadModel(nn.Module):
     )
 
     TEACHER_PMI_USER_PROMPT: str = (
-        "Concisely describe all permanent physical changes between the two views in natural lowercase English using "
-        "plain unhyphenated words. Make all newly built, added, extended, or cleared permanent features (not only "
-        "the most prominent ones) the main subjects, giving each whole feature's specific functional category "
-        "rather than a generic term, top color, layout or distinctive scale, continuity with surroundings, and "
-        "spatial location within the frame, noting any replaced greenery or ground in one or two words."
+        "Concisely describe all relevant permanent physical changes across the two views in natural lowercase "
+        "English using plain unhyphenated words. Make all newly built, added, extended, or cleared permanent "
+        "features the main subjects, giving each whole feature's specific functional category or land use rather "
+        "than a generic term, top color, layout or distinctive scale, continuity with surroundings, and spatial "
+        "location within the frame, noting any replaced greenery or ground in one or two words."
     )
 
     SYSTEM_PROMPT_EN: str = (
