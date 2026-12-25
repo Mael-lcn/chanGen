@@ -181,11 +181,10 @@ def _build_localized_group_proto_plan(
 def build_full_synthesis_prompt(proto: str) -> str:
     return (
         "Unify the localized change descriptions below into concise, natural lowercase English using plain "
-        "unhyphenated words and smooth transitions. Keep all relevant permanent changes as the main subjects, "
-        "preserve every changed area's spatial location (grouping similar changes across areas into a shared clause "
-        "while stating all of their locations), and use the full views to refine generic terms into specific "
-        "functional categories or land uses from the surrounding neighborhood and reflect any continuity such as an "
-        "extension.\n\n"
+        "unhyphenated words and smooth transitions. Keep the changed features as the main subject, preserve every "
+        "changed area's spatial location (grouping similar changes across areas into a shared clause while stating "
+        "all of their locations), and use the full views to refine generic terms into specific functional categories "
+        "from the surrounding neighborhood and reflect any continuity such as an extension.\n\n"
         f"{proto}"
     )
 
@@ -193,10 +192,9 @@ def build_full_synthesis_prompt(proto: str) -> str:
 def build_fgvp_synthesis_prompt(proto: str) -> str:
     return (
         "Unify the localized change descriptions below into concise, natural lowercase English using plain "
-        "unhyphenated words and smooth transitions. Keep all relevant permanent changes as the main subjects, "
-        "preserve every changed area's spatial location (grouping similar changes across areas into a shared clause "
-        "while stating all of their locations), and use the sharp areas to keep the changed zones and their visual "
-        "attributes accurate.\n\n"
+        "unhyphenated words and smooth transitions. Keep the changed features as the main subject, preserve every "
+        "changed area's spatial location (grouping similar changes across areas into a shared clause while stating "
+        "all of their locations), and use the sharp regions to keep visual attributes accurate.\n\n"
         f"{proto}"
     )
 
@@ -204,9 +202,9 @@ def build_fgvp_synthesis_prompt(proto: str) -> str:
 def build_text_only_synthesis_prompt(proto: str) -> str:
     return (
         "Unify the localized change descriptions below into concise, natural lowercase English using plain "
-        "unhyphenated words and smooth transitions. Keep all relevant permanent changes as the main subjects and "
-        "preserve every changed area's spatial location, grouping similar changes across areas into a shared clause "
-        "while stating all of their locations.\n\n"
+        "unhyphenated words and smooth transitions. Keep the changed features as the main subject and preserve "
+        "every changed area's spatial location, grouping similar changes across areas into a shared clause while "
+        "stating all of their locations.\n\n"
         f"{proto}"
     )
 
@@ -474,7 +472,7 @@ class _SplitRGBPairDataset(Dataset):
 
 
 GT_TEACHER_BORDER_TAG: str = "min3m2_b5m10pct"
-GT_TEACHER_CLIP_TAG: str = "fgvp_gtbin_sig42_v10"
+GT_TEACHER_CLIP_TAG: str = "fgvp_gtbin_v10"
 PRED_BINARY_CD_ARCH_TAG: str = "lccc_cd_binary_0cls_0text"
 
 
@@ -1213,7 +1211,7 @@ def make_v10_distill_arch_tag(
     suffix: str = "",
 ) -> str:
     t_slug = os.path.basename(str(teacher_model_name).rstrip("/")).lower().replace("-", "_")
-    base = f"v10_optc_d4s32m_sig42_{t_slug}_{num_txt_candidates}txt_{num_vis_candidates}vis"
+    base = f"v10_optc_d4s32m_sig50_{t_slug}_{num_txt_candidates}txt_{num_vis_candidates}vis"
     return f"{base}_{suffix}" if suffix else base
 
 
